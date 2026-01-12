@@ -1,5 +1,4 @@
-import express from "express";
-import bodyParser from "body-parser";
+import express from "express"; 
 import pg from "pg";
 import dotenv from "dotenv";
 
@@ -18,12 +17,12 @@ const db = new pg.Client({
 
 db.connect();
 
-app.use(bodyParser.urlencoded({ extended: true }));
+app.use(express.urlencoded({ extended: true }));
 app.use(express.static("public"));
 
 let currentUserId = 1; 
 
-let users = [
+let users = [ 
   { id: 1, name: "Angela", color: "teal" },
   { id: 2, name: "Jack", color: "powderblue" },
 ];
@@ -45,6 +44,11 @@ async function getCurrentUser() {
     users = result.rows;
     return users.find((user) => user.id == currentUserId);
   }
+
+let getRandomColor = () => {
+  const colors = ["red", "blue", "green", "yellow", "purple", "orange", "pink", "teal", "cyan", "magenta",  "lime", "indigo", "violet", "gold", "silver", "coral", "navy", "maroon", "olive", "turquoise"];
+  return colors[Math.floor(Math.random() * colors.length)];
+}
 
 app.get("/", async (req, res) => {
   const countries = await checkVisisted();
@@ -98,7 +102,7 @@ const color = req.body.color;
 
 const result = await db.query(
   "INSERT INTO users (name, color) VALUES($1, $2) RETURNING *;",
-  [name, color]
+  [name, color || getRandomColor()]
 );
 const newUser = result.rows[0];
 currentUserId = newUser.id;
