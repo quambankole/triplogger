@@ -6,7 +6,6 @@ dotenv.config();
 const app = express();
 const port = 3000;
 
-// Loads DB_* values from .env into process.env
 const db = new pg.Client({
   user: process.env.DB_USER,
   host: process.env.DB_HOST,
