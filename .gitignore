@@ -1,6 +1,0 @@
-nodemodules/
-.env
-.DS_Store
-.vscode/
-solution.js
-queries.sql
